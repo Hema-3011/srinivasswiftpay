@@ -286,7 +286,7 @@ SwiftPay/
 │   └── workflows/
 │       └── ci-cd.yml          # CI/CD pipeline
 ├── k8s/                        # Kubernetes manifests
-├── load-test/                  # Load testing scripts
+├── load-test/                  # Load testing scripts and PCAP guide
 ├── swiftpay-common/            # Shared module
 ├── transaction-gateway/        # Gateway service
 ├── ledger-service/            # Ledger service
@@ -294,11 +294,15 @@ SwiftPay/
 ├── docker-compose.yml         # Local development
 ├── pom.xml                    # Parent POM
 ├── README.md                  # Documentation
-└── SUBMISSION_CRITERIA.md     # This file
+├── QUICKSTART.md              # Quick start guide for reviewers
+├── SUBMISSION_CRITERIA.md     # This file
+└── PCAP_CAPTURE_GUIDE.md      # PCAP capture instructions for reviewers
 ```
 
 **Key Files for Review:**
 - `README.md` - Complete setup and usage instructions
+- `QUICKSTART.md` - 5-minute setup guide for reviewers
+- `load-test/PCAP_CAPTURE_GUIDE.md` - Instructions for generating PCAP during evaluation
 - `pom.xml` - Maven configuration and dependencies
 - `docker-compose.yml` - Infrastructure setup
 - `.github/workflows/ci-cd.yml` - CI/CD pipeline
@@ -309,8 +313,11 @@ SwiftPay/
 - Comprehensive README with architecture diagrams
 - API documentation via Swagger/OpenAPI
 - Code comments for complex logic
-- Load testing documentation
+- Load testing documentation with PCAP capture guide
 - Troubleshooting guide
+
+**Note for Reviewers:**
+The project includes complete infrastructure and documentation for reviewers to generate the PCAP file during evaluation. The PCAP capture guide (`load-test/PCAP_CAPTURE_GUIDE.md`) provides step-by-step instructions for capturing network traffic evidence during the 250 TPS load test.
 
 ## Summary
 

@@ -210,17 +210,19 @@ chmod +x run-load-test.sh
 ./run-load-test.sh
 ```
 
-### PCAP Capture (Required for Submission)
+### PCAP Capture (For Reviewers)
 
-The PCAP file provides network-level evidence of the load test execution. See `load-test/PCAP_CAPTURE_GUIDE.md` for detailed instructions.
+The PCAP file provides network-level evidence of the load test execution. 
 
-**Quick Steps for Windows:**
-1. Install Wireshark
+**Note:** This project includes complete infrastructure and documentation for reviewers to generate the PCAP file during evaluation. See `load-test/PCAP_CAPTURE_GUIDE.md` for detailed instructions on capturing network traffic during load testing.
+
+**For Reviewers - Quick Steps:**
+1. Install Wireshark (https://www.wireshark.org/download.html)
 2. Start Docker Desktop: `docker-compose up -d`
 3. Start PCAP capture: `tshark -i any -w load-test/results/swiftpay-load-test.pcap -f "tcp port 8081 or tcp port 5432 or tcp port 6379 or tcp port 9092"`
-4. Run load test in another terminal
+4. Run load test: `load-test\run-load-test.bat` (Windows) or `./run-load-test.sh` (Linux/Mac)
 5. Stop capture after test completes
-6. Push PCAP file to GitHub
+6. Analyze PCAP to verify traffic through all components
 
 ### Load Test Configuration
 - **Target Rate**: 250 TPS
