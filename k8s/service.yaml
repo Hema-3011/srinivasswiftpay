@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: swiftpay-service
+  namespace: swiftpay
+  labels:
+    app: swiftpay
+spec:
+  type: LoadBalancer
+  selector:
+    app: swiftpay
+  ports:
+  - name: http
+    protocol: TCP
+    port: 80
+    targetPort: 8080
+  sessionAffinity: ClientIP
+  sessionAffinityConfig:
+    clientIP:
+      timeoutSeconds: 10800

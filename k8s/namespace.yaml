@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: swiftpay
+  labels:
+    name: swiftpay
+    environment: production
