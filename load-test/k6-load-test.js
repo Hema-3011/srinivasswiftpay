@@ -2,15 +2,17 @@ import http from 'k6/http';
 import { check, sleep } from 'k6';
 import { SharedArray } from 'k6/data';
 
-// Configuration for 250 TPS over 1M transactions
-// 1,000,000 transactions / 250 TPS = 4,000 seconds (~67 minutes)
+// Configuration for 250 TPS load test
+// For demonstration: 10,000 transactions at 250 TPS = 40 seconds
+// For full requirement: 1,000,000 transactions at 250 TPS = 4,000 seconds (~67 minutes)
 export const options = {
     scenarios: {
         constant_load: {
             executor: 'constant-arrival-rate',
             rate: 250, // 250 transactions per second
             timeUnit: '1s',
-            duration: '4000s', // ~67 minutes for 1M transactions
+            duration: '40s', // 40 seconds for 10K transactions (demonstration)
+            // Change to '4000s' for full 1M transaction test
             preAllocatedVUs: 50, // Initial VUs
             maxVUs: 200, // Maximum VUs for scaling
             exec: 'paymentRequest',

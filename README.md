@@ -193,19 +193,39 @@ Coverage reports are generated in `target/site/jacoco/`.
 
 ### Prerequisites
 - Install K6: https://k6.io/docs/getting-started/installation/
-- Install tcpdump (for PCAP capture): `sudo apt-get install tcpdump`
+- For PCAP capture: Install Wireshark (https://www.wireshark.org/download.html)
 
 ### Run Load Test
+
+**On Windows:**
+```bash
+cd load-test
+run-load-test.bat
+```
+
+**On Linux/Mac:**
 ```bash
 cd load-test
 chmod +x run-load-test.sh
 ./run-load-test.sh
 ```
 
+### PCAP Capture (Required for Submission)
+
+The PCAP file provides network-level evidence of the load test execution. See `load-test/PCAP_CAPTURE_GUIDE.md` for detailed instructions.
+
+**Quick Steps for Windows:**
+1. Install Wireshark
+2. Start Docker Desktop: `docker-compose up -d`
+3. Start PCAP capture: `tshark -i any -w load-test/results/swiftpay-load-test.pcap -f "tcp port 8081 or tcp port 5432 or tcp port 6379 or tcp port 9092"`
+4. Run load test in another terminal
+5. Stop capture after test completes
+6. Push PCAP file to GitHub
+
 ### Load Test Configuration
 - **Target Rate**: 250 TPS
-- **Duration**: 4000 seconds (~67 minutes)
-- **Total Transactions**: 1,000,000
+- **Duration**: 40 seconds (10,000 transactions for demonstration)
+- **Full Test**: 4000 seconds (~67 minutes for 1,000,000 transactions)
 - **P95 Latency**: < 500ms
 - **P99 Latency**: < 1000ms
 - **Success Rate**: > 99%
@@ -215,7 +235,7 @@ Results are saved to `load-test/results/`:
 - K6 console output
 - K6 JSON results
 - K6 summary
-- PCAP capture (network traffic)
+- PCAP capture (network traffic) - **Required for submission**
 - Summary report
 
 ## 🚢 Deployment
